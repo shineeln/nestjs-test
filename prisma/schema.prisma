@@ -1,0 +1,62 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Board {
+  id Int @default(autoincrement()) @id
+  title String @unique
+  description String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  status Boolean @default(false)
+}
+
+model Product {
+  id Int @default(autoincrement()) @id
+  name String @unique
+  description Description?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  price Float   
+  save Boolean @default(false)
+  aviability Availibility
+  reviews Review[]
+  tags Tag[]
+}
+
+model Description {
+  id Int @default(autoincrement()) @id
+  content String
+  product Product @relation(fields: [productId], references: [id])
+  productId Int @unique
+}
+
+model Review {
+  id Int @default(autoincrement()) @id
+  title String
+  content String
+  rating Int
+  product Product @relation(fields: [productId], references: [id])
+  productId Int
+}
+
+model Tag {
+  id Int @default(autoincrement()) @id
+  content String
+  product Product[]
+}
+
+enum Availibility {
+  IN_STORE
+  ONLINE
+}
